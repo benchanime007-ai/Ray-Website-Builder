@@ -1,0 +1,15 @@
+# Local development files
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+# Keep editable, personal website projects out of the public source.
+*.ray.json
+*.zip
+
+# Generated standalone release
+portable/

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Build your own website in Ray. Edit text, place images, rearrange sections, preview on any screen and export your page.">
+<title>Ray — Website Builder</title>
+<link rel="icon" href="./ray.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="media/living.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff" href="fonts/DMSans_700Bold.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/DMSans_400Regular.woff" crossorigin>
+<link rel="stylesheet" href="./builder.css">
+</head>
+<body>
+  <header id="top"></header>
+  <main>
+    <nav id="rail" aria-label="Builder tools"></nav>
+    <button class="scrim" data-do="close-panel" aria-label="Close panel"></button>
+    <aside id="panel" aria-label="Editor panel"></aside>
+    <div id="work">
+      <div id="tools"></div>
+      <div id="stage">
+        <div id="frame"><iframe title="Website canvas" id="canvas"></iframe></div>
+      </div>
+    </div>
+  </main>
+  <div id="menu" role="menu" hidden></div>
+  <dialog id="dialog"></dialog>
+  <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" id="upload" hidden>
+  <input type="file" accept=".json,.ray,application/json" id="import" hidden>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./builder.js"></script>
+</body>
+</html>

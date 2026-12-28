@@ -1,0 +1,35 @@
+html{scrollbar-width:none;overflow-anchor:none}
+html::-webkit-scrollbar{display:none}
+.editing .block{cursor:default}
+.editing .block:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:2}
+.editing .block:not(.selected):hover:after{box-shadow:inset 0 0 0 1.5px #8a66ff99}
+.editing .block.selected:after{box-shadow:inset 0 0 0 2px #7951fa}
+.editing .selected{z-index:3}
+.editing .block [data-key]{cursor:text;outline:none;white-space:pre-line}
+.editing .block [data-key]:hover{outline:1px dashed #9a7cf8;outline-offset:4px}
+.editing .block [data-key]:focus{outline:2px solid #916aff;outline-offset:4px;border-radius:2px;min-width:1ch}
+.editing [data-key]:empty:before{content:'Type here';opacity:.6}
+.editing img[data-photo]:not(.slides img){cursor:pointer}
+.editing img[data-photo]:hover{outline:2px solid #9068ff;outline-offset:-2px}
+.e-toolbar,.e-plus,.empty-btn{position:absolute;z-index:8;font:14px DMSans,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.e-toolbar{top:17px;right:18px;gap:1px;border-radius:9px;background:white;padding:4px;box-shadow:0 2px 9px #15102525,0 0 0 1px #1b19210a;color:#22232a}
+.e-toolbar button,.e-plus,.empty-btn{transition:background .14s,color .14s;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;letter-spacing:-.16px;white-space:nowrap}
+.e-toolbar button{height:30px;min-width:32px;border-radius:6px;padding:0 7px}
+.e-toolbar button:first-child{padding:0 9px}
+.e-toolbar button:hover{background:#eeeaff;color:#643bec}
+.e-toolbar i{background:#e4e4eb;width:1px;height:18px;margin:0 3px}
+.e-plus{bottom:0;left:50%;transform:translate(-50%,50%);width:31px;height:31px;border-radius:50%;background:#7146f4;color:white;border:2px solid white;box-shadow:0 2px 4px #19132318}
+.e-plus:hover,.empty-btn:hover{background:#4d27c7}
+.editing .header .e-toolbar,.editing .footer .e-toolbar,.editing .spacer .e-toolbar,.editing .button .e-toolbar{top:auto;bottom:-43px}
+.editing .block:last-child{margin-bottom:57px}
+.editing .block:focus-within>.e-toolbar{opacity:.24}
+.editing .block>.e-toolbar:hover,.editing .block>.e-toolbar:focus-within{opacity:1}
+.empty{width:100%;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:DMSans,Arial,sans-serif;padding:20px;gap:20px}
+.empty h2{font:700 28px/1.2 DMSans;letter-spacing:-1px}
+.empty-btn{position:static;padding:13px 21px;background:#6942ef;color:white;border-radius:9px}
+@media(max-width:530px){
+ .e-toolbar{right:12px;top:13px;padding:3px}
+ .e-toolbar button{height:30px;min-width:31px}
+ .editing .block:last-child{margin-bottom:50px}
+ .editing .block:last-child .e-plus{bottom:0}
+}
